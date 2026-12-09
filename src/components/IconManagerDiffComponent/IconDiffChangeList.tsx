@@ -1,9 +1,10 @@
 import {Box, Button} from '@sanity/ui'
-import {ReactNode, useCallback, useState} from 'react'
-import {ChangeList, DiffProps, ObjectDiff} from 'sanity'
+import {ReactNode, Suspense, useCallback, useState} from 'react'
+import {DiffProps, ObjectDiff} from 'sanity'
 
 import usePluginTranslation from '../../hooks/usePluginTranslation'
 import {IconManagerType} from '../../types/IconManagerType'
+import {ChangeList} from '../LazyStudioInternals'
 
 export default function IconDiffChangeList(
   props: DiffProps<ObjectDiff<IconManagerType>>,
@@ -29,7 +30,9 @@ export default function IconDiffChangeList(
       />
       {isDetailsOpen && (
         <Box marginTop={5}>
-          <ChangeList diff={props.diff} schemaType={props.schemaType} />
+          <Suspense fallback={null}>
+            <ChangeList diff={props.diff} schemaType={props.schemaType} />
+          </Suspense>
         </Box>
       )}
     </>

@@ -1,8 +1,9 @@
 import {Flex} from '@sanity/ui'
-import {ReactNode} from 'react'
-import {FieldMember, FieldPresenceWithOverlay, ObjectInputProps} from 'sanity'
+import {ReactNode, Suspense} from 'react'
+import {FieldMember, ObjectInputProps} from 'sanity'
 
 import {useAppStoreContext} from '../../store/context'
+import {FieldPresenceWithOverlay} from '../LazyStudioInternals'
 
 interface CustomFieldPresenceProps {
   objectInputProps: ObjectInputProps
@@ -22,7 +23,9 @@ export default function CustomFieldPresence({
 
   return (
     <Flex justify='flex-end'>
-      <FieldPresenceWithOverlay presence={members[0].field.presence} maxAvatars={7} />
+      <Suspense fallback={null}>
+        <FieldPresenceWithOverlay presence={members[0].field.presence} maxAvatars={7} />
+      </Suspense>
     </Flex>
   )
 }

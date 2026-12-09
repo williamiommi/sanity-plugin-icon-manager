@@ -33,13 +33,13 @@ Powered by [Iconify](https://iconify.design/)
 
 ## 🚨 Requirements
 
-- Node 18+
-- Sanity Studio 3.23.0+ (to support [i18n features](https://www.sanity.io/docs/internationalizing-plugins-ui))
+- Node 22.12+
+- Sanity Studio 6.28.0+ or 7
   <br /><br />
 
 ## ⚡️ Features
 
-- Sanity v3 plugin
+- Sanity v6 and v7 plugin
 - Customizable icons
 - SVG code stored in Sanity
 - Media preview component for your entry
